@@ -1,0 +1,25 @@
+plugins {
+    id 'java'
+    id 'io.gatling.gradle' version '3.14.9.1'
+
+}
+
+group = 'org.example'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    gatling 'io.gatling.highcharts:gatling-charts-highcharts:3.10.3'
+    gatling 'io.netty:netty-all:4.2.5.Final'
+
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+}
